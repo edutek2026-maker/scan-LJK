@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "Exam": {
+      "properties": {
+        "id": {"type": "string", "pattern": "^exam_[a-zA-Z0-9_-]+$", "maxLength": 60},
+        "ownerId": {"type": "string", "maxLength": 100},
+        "title": {"type": "string", "maxLength": 120},
+        "subject": {"type": "string", "maxLength": 60},
+        "gradeClass": {"type": "string", "maxLength": 30},
+        "academicYear": {"type": "string", "maxLength": 20},
+        "semester": {"type": "string", "maxLength": 20},
+        "questionCount": {"type": "number"},
+        "optionCount": {"type": "number"},
+        "passingScore": {"type": "number"},
+        "answerKey": {"type": "array"},
+        "studentNames": {"type": "array"},
+        "createdAtMs": {"type": "number"},
+        "updatedAtMs": {"type": "number"}
+      },
+      "required": ["id", "ownerId", "title", "subject", "gradeClass", "createdAtMs"]
+    },
+    "ScanResult": {
+      "properties": {
+        "id": {"type": "string", "pattern": "^res_[a-zA-Z0-9_-]+$", "maxLength": 60},
+        "examId": {"type": "string", "maxLength": 60},
+        "ownerId": {"type": "string", "maxLength": 100},
+        "studentName": {"type": "string", "maxLength": 100},
+        "studentClass": {"type": "string", "maxLength": 30},
+        "studentSubject": {"type": "string", "maxLength": 60},
+        "detectedAnswers": {"type": "array"},
+        "correctCount": {"type": "number"},
+        "wrongCount": {"type": "number"},
+        "blankCount": {"type": "number"},
+        "score": {"type": "number"},
+        "passed": {"type": "boolean"},
+        "confidence": {"type": "string", "maxLength": 20},
+        "scanNotes": {"type": "string", "maxLength": 300},
+        "createdAtMs": {"type": "number"},
+        "updatedAtMs": {"type": "number"}
+      },
+      "required": ["id", "examId", "ownerId", "studentName", "score", "createdAtMs"]
+    }
+  },
+  "firestore": {
+    "databases": [
+      {
+        "id": "ai-studio-c96a3a52-c90b-4f6b-ad32-eba845c09ea4",
+        "collections": [
+          {
+            "path": "exams/{examId}",
+            "schema": "Exam"
+          },
+          {
+            "path": "exams/{examId}/results/{resultId}",
+            "schema": "ScanResult"
+          }
+        ]
+      }
+    ]
+  }
+}

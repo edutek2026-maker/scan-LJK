@@ -1,0 +1,6 @@
+{
+  "name": "Korektor LJK SMP",
+  "description": "Aplikasi scanner lembar jawaban pilihan ganda berbasis kamera HP untuk guru SMP agar mengoreksi ulangan semester cepat dan akurat.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
